@@ -410,7 +410,13 @@ junto con la de escritorio.
 
 ### La composición del hero
 
-`HeroVisual` llena el lado derecho del hero, que era un espacio vacío, con
+**Rehecha el 3 de diciembre de 2026**: eran seis piezas encimadas que tapaban
+casi todo el celular. Ahora el celular manda y alrededor van tres piezas con
+el mismo estilo claro, que entran una por una: un aviso que se turna (cita
+nueva, reel publicado, reseña nueva), la base en L de Quality en su mostrador
+y la recepcionista abajo, sobre el banner de promociones y no sobre el logo.
+
+Antes: `HeroVisual` llena el lado derecho del hero, que era un espacio vacío, con
 los tres lugares del título: el celular con la página de la barbería
 ("en Google"), la tarjeta NFC ("en el mostrador") y tres avisos tipo
 notificación, uno por servicio: reel publicado, cita nueva y reseña nueva.
