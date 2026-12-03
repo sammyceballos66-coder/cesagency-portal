@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "aicontador-web", "renault-pereira-web", "quality-barber-shop-web", ".claude"]
+  "exclude": ["node_modules", "aicontador-web", "renault-pereira-web", "quality-barber-shop-web", "rm-bienes-raices-web", ".claude"]
 }

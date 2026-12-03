@@ -82,10 +82,11 @@ export default function Terminos() {
         </li>
         <li>
           <strong>Tarjeta NFC</strong>: pago único de{" "}
-          {formatCOP(TARJETA_NFC.precio)} COP por una, o{" "}
-          {formatCOP(TARJETA_NFC.precioDos)} COP por dos del mismo diseño. Si
-          son de diseños distintos, cada una vale {formatCOP(TARJETA_NFC.precio)}{" "}
-          COP. Te la entregamos configurada con el destino que escojas.
+          {formatCOP(TARJETA_NFC.precio)} COP cada tarjeta, en cualquier
+          diseño; la base en L para el mostrador, con un diseño hecho para tu
+          negocio, vale {formatCOP(TARJETA_NFC.baseL.precio)} COP, y la base
+          con una tarjeta, {formatCOP(TARJETA_NFC.baseL.combo)} COP. Te la
+          entregamos configurada con el destino que escojas.
           La tarjeta lleva un enlace de {BUSINESS.name} con su número, que
           lleva a ese destino; si algún día lo cambias, lo actualizamos sin
           cambiar la tarjeta. La tarjeta es tuya: ese enlace lo mantenemos

@@ -222,31 +222,41 @@ export function TarjetaNfc() {
             ))}
           </ul>
 
-          {/* Dos opciones lado a lado. El ahorro se calcula de los dos precios y
-              no se escribe a mano: si cambia uno, la etiqueta no queda mintiendo. */}
+          {/* Tarjeta y base lado a lado, y el combo abajo a lo ancho. El ahorro
+              se calcula de los precios y no se escribe a mano: si cambia uno,
+              la etiqueta no queda mintiendo. */}
           <div className="grid grid-cols-2 gap-3 max-w-[420px] mb-3">
             <div className="rounded-[14px] border border-line bg-white px-4 py-4">
               <div className="text-[12px] font-semibold uppercase tracking-[0.11em] text-ink-faint mb-1.5">
-                1 tarjeta
+                Tarjeta
               </div>
               <div className="price-now text-[28px] text-ink">{formatCOP(TARJETA_NFC.precio)}</div>
+              <div className="text-[12.5px] text-ink-faint mt-1">cada una</div>
             </div>
-            <div className="relative rounded-[14px] border border-gold/60 bg-gold-bg px-4 py-4">
+            <div className="rounded-[14px] border border-line bg-white px-4 py-4">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.11em] text-ink-faint mb-1.5">
+                Base en L
+              </div>
+              <div className="price-now text-[28px] text-ink">{formatCOP(TARJETA_NFC.baseL.precio)}</div>
+              <div className="text-[12.5px] text-ink-faint mt-1">con tu diseño</div>
+            </div>
+            <div className="relative col-span-2 rounded-[14px] border border-gold/60 bg-gold-bg px-4 py-4">
               <span className="absolute -top-2.5 right-3 text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#1b1300] bg-gradient-to-r from-gold-soft to-gold rounded-full px-2.5 py-0.5">
-                Ahorras {formatCOP(TARJETA_NFC.precio * 2 - TARJETA_NFC.precioDos)}
+                Ahorras {formatCOP(TARJETA_NFC.baseL.precio + TARJETA_NFC.precio - TARJETA_NFC.baseL.combo)}
               </span>
               <div className="text-[12px] font-semibold uppercase tracking-[0.11em] text-gold-deep mb-1.5">
-                2 iguales
+                Base en L + tarjeta
               </div>
-              <div className="price-now text-[28px] text-ink">{formatCOP(TARJETA_NFC.precioDos)}</div>
+              <div className="price-now text-[28px] text-ink">{formatCOP(TARJETA_NFC.baseL.combo)}</div>
             </div>
           </div>
           <p className="text-[13px] text-ink-faint mb-8">
-            Pago único, y el mismo precio para cualquier diseño: Google, WhatsApp,
-            Facebook, Instagram o TikTok. El precio de dos es para dos del mismo
-            diseño; si son distintos, cada una vale {formatCOP(TARJETA_NFC.precio)}.
-            Te las entregamos configuradas, y son tuyas: no dependen de ninguna
-            mensualidad.
+            Pago único. Las tarjetas valen lo mismo en cualquier diseño: Google,
+            WhatsApp, Facebook, Instagram o TikTok. La base en L se para sola en
+            el mostrador y la diseñamos para tu negocio, con tu logo y tus
+            colores; igual que la tarjeta, se toca con el celular y lleva un
+            código QR. Te las entregamos configuradas, y son tuyas: no dependen
+            de ninguna mensualidad.
           </p>
 
           <a

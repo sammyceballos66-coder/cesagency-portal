@@ -176,7 +176,13 @@ La política de privacidad nombra ahora **siete** terceros (se sumó ElevenLabs)
 ### Tarjeta NFC (servicio adicional)
 
 `TARJETA_NFC` en `lib/business.ts`, sección `components/sections/TarjetaNfc.tsx`.
-$50.000, **pago único**. La tarjeta es del cliente y sigue funcionando aunque
+**$30.000 cada tarjeta, pago único**, sin descuento por cantidad (dos son
+$60.000). Desde el 3 de diciembre de 2026 hay además una **base en L** para el
+mostrador: $70.000, o $90.000 con una tarjeta (`TARJETA_NFC.baseL`). La base
+**no usa los cinco diseños**: se diseña para cada negocio (logo y colores,
+incluido en el precio), y lleva NFC y QR por el mismo desvío `/r/<número>`.
+Antes la tarjeta valía $50.000 y había "dos del mismo diseño por $80.000"
+(`precioDos`, ya no existe). La tarjeta es del cliente y sigue funcionando aunque
 no pague ninguna mensualidad — así lo dicen los términos y las preguntas
 frecuentes. Pasa por un desvío de CES (ver abajo), y por eso ese desvío no se
 apaga nunca.
@@ -184,9 +190,7 @@ apaga nunca.
 Hay cinco diseños, en `public/tarjeta-nfc-*.webp`: reseñas de Google,
 WhatsApp, Facebook, Instagram y TikTok. Son los que Samuel escogió (octubre de
 2026). La sección muestra uno grande y los demás como miniaturas para cambiar
-entre ellos. **Todos valen lo mismo por unidad** (`precio`). `precioDos` es
-**solo para dos del mismo diseño**: una de Google y una de WhatsApp son dos
-tarjetas a `precio` cada una, no un par.
+entre ellos. **Todos valen lo mismo por unidad** (`precio`).
 
 Antes la muestra era una tarjeta dibujada en código, sin logos. Estos diseños
 **sí llevan los logos de cada marca, por decisión de Samuel**. Son marcas de

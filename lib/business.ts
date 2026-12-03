@@ -444,17 +444,24 @@ export const CONTENIDO = {
 // Google solo a los felices) y dar cualquier cosa a cambio de una reseña. Por
 // eso el copy dice "dejar una reseña", nunca "reseñas positivas".
 export const TARJETA_NFC = {
-  /** Una tarjeta. */
-  precio: 50_000,
   /**
-   * Dos tarjetas DEL MISMO DISEÑO, por ejemplo dos de reseñas para dos sedes.
-   * Si son de diseños distintos (una de Google y una de WhatsApp), cada una va
-   * a `precio`: el precio de dos no aplica. Así lo decidió Samuel, octubre de
-   * 2026, y así lo dicen la página, los términos, las preguntas frecuentes y
-   * el agente de WhatsApp. De tres en adelante no hay precio
-   * publicado: se cotiza, y el agente de WhatsApp lo sabe.
+   * Una tarjeta pequeña, de cualquiera de los cinco diseños. Se cobra por
+   * unidad, sin descuento por cantidad: dos son $60.000, tres $90.000.
+   * Samuel, 3 de diciembre de 2026: bajó de $50.000, y se quitó el precio de
+   * "dos del mismo diseño por $80.000" que había desde octubre.
    */
-  precioDos: 80_000,
+  precio: 30_000,
+  /**
+   * Base en L para el mostrador (3 dic 2026). A diferencia de las tarjetas,
+   * NO usa los cinco diseños: se diseña para cada negocio (logo, colores),
+   * y el diseño va incluido. Lleva la zona para acercar el celular y un QR,
+   * igual que las tarjetas, y pasa por el mismo desvío /r/<número>.
+   */
+  baseL: {
+    precio: 70_000,
+    /** Base en L + una tarjeta pequeña. Debe quedar por debajo de la suma. */
+    combo: 90_000,
+  },
   destinos: [
     "Dejar una reseña en Google",
     "Escribirle al negocio por WhatsApp",

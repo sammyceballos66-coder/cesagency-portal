@@ -61,3 +61,4 @@ reference/*.mp4
 
 .vercel
 .env*
+/rm-bienes-raices-web/
