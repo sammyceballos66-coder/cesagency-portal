@@ -182,7 +182,15 @@ mostrador: $70.000, o $90.000 con una tarjeta (`TARJETA_NFC.baseL`). La base
 **no usa los cinco diseños**: se diseña para cada negocio (logo y colores,
 incluido en el precio), y lleva NFC y QR por el mismo desvío `/r/<número>`.
 Antes la tarjeta valía $50.000 y había "dos del mismo diseño por $80.000"
-(`precioDos`, ya no existe). La tarjeta es del cliente y sigue funcionando aunque
+(`precioDos`, ya no existe).
+
+La sección tiene un selector "Tarjeta | Base en L". La muestra de la base
+(`public/base-l-quality-barber-shop.webp`) es de **Quality Barber Shop**, con
+su logo: una foto generada con IA (Higgsfield, GPT Image) a partir del diseño
+real, que vive con su plantilla en `CES - Tarjetas NFC para imprimir/base-L`.
+La IA dibujó un QR que no se leía y se le pegó encima el de `/r/muestra`
+(comprobado con jsQR, también en la versión web). **El tamaño de impresión de
+la base aún no está medido**: la plantilla es 2:3. La tarjeta es del cliente y sigue funcionando aunque
 no pague ninguna mensualidad — así lo dicen los términos y las preguntas
 frecuentes. Pasa por un desvío de CES (ver abajo), y por eso ese desvío no se
 apaga nunca.

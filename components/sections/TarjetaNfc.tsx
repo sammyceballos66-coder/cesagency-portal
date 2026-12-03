@@ -16,6 +16,7 @@ import revWhatsapp from "@/public/tarjeta-nfc-reverso-whatsapp.webp";
 import revFacebook from "@/public/tarjeta-nfc-reverso-facebook.webp";
 import revInstagram from "@/public/tarjeta-nfc-reverso-instagram.webp";
 import revTiktok from "@/public/tarjeta-nfc-reverso-tiktok.webp";
+import imgBaseL from "@/public/base-l-quality-barber-shop.webp";
 
 // Cada diseño tiene su parte de atrás, con los mismos colores del frente: un QR
 // con el número de la tarjeta, para los celulares que no leen NFC. El de estas
@@ -37,6 +38,12 @@ const ALT_REVERSO =
 // cambio es volver a muestras sin ellos.
 //
 // Todos tienen el MISMO precio: el de TARJETA_NFC vale para cualquier diseño.
+//
+// La base en L (3 dic 2026) no tiene diseños fijos: se diseña para cada
+// negocio. La muestra es una de Quality Barber Shop, nuestro cliente, hecha
+// con su logo y sus colores. Es una foto generada con IA a partir del diseño
+// real (OneDrive, "CES - Tarjetas NFC para imprimir/base-L"), y su QR, como
+// el de las tarjetas de muestra, lleva a /r/muestra y no a la ficha de ellos.
 //
 // Son los MISMOS archivos que se mandan a imprimir, pasados a webp: tarjeta de
 // PVC vertical de 54 x 85,6 mm (638 x 1012 px). Así lo que ve el cliente en la
@@ -105,6 +112,7 @@ export function TarjetaNfc() {
   const tiltRef = useTilt<HTMLDivElement>();
   const [activo, setActivo] = useState(0);
   const [atras, setAtras] = useState(false);
+  const [base, setBase] = useState(false);
   const diseno = DISENOS[activo];
 
   useGSAP(
@@ -138,6 +146,43 @@ export function TarjetaNfc() {
           {/* La tarjeta es vertical, así que va más angosta que la columna: a
               420 px de ancho mediría 670 de alto. La esquina es la de una
               tarjeta de verdad (3 mm sobre 54 de ancho). */}
+          <div className="relative mb-6 flex justify-center">
+            <div className="inline-flex rounded-full border border-line-strong bg-white/80 p-1" role="group" aria-label="Qué quieres ver">
+              {[
+                { v: false, t: "Tarjeta" },
+                { v: true, t: "Base en L" },
+              ].map((o) => (
+                <button
+                  key={o.t}
+                  type="button"
+                  onClick={() => setBase(o.v)}
+                  aria-pressed={base === o.v}
+                  className={`rounded-full px-4 py-1.5 text-[13.5px] font-semibold transition-colors ${
+                    base === o.v ? "bg-ink text-white" : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {o.t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <figure className="relative" hidden={!base}>
+              <div className="relative mx-auto w-[min(84vw,360px)] rounded-[18px] overflow-hidden shadow-[0_34px_70px_-28px_rgba(10,19,48,0.65)]">
+                <Image
+                  src={imgBaseL}
+                  alt="Base en L de ejemplo para Quality Barber Shop sobre el mostrador: logo, ¿Te gustó tu corte? Cuéntanos en Google, una zona para acercar el celular y un código QR."
+                  placeholder="blur"
+                  sizes="(max-width: 428px) 84vw, 360px"
+                  className="nfc-aparece block w-full h-auto"
+                />
+              </div>
+              <figcaption className="mt-4 text-center text-[13px] text-ink-faint max-w-[34ch] mx-auto">
+                Ejemplo hecho para Quality Barber Shop. Cada base se diseña con
+                el logo y los colores de tu negocio.
+              </figcaption>
+            </figure>
+          <div hidden={base}>
           <div
             ref={tiltRef}
             className="tilt relative mx-auto w-[min(72vw,290px)] rounded-[16px] overflow-hidden shadow-[0_34px_70px_-28px_rgba(10,19,48,0.65)]"
@@ -194,6 +239,7 @@ export function TarjetaNfc() {
               ))}
             </div>
           </div>
+          </div>
         </div>
 
         <div className="nfc-texto">
@@ -204,8 +250,9 @@ export function TarjetaNfc() {
             <span className="marker">con solo acercar el celular</span>
           </h2>
           <p className="text-[16px] leading-[1.7] text-ink-muted mb-7 max-w-[48ch]">
-            Una tarjeta para el mostrador de tu negocio. Tus clientes la tocan
-            con el celular y se les abre directo, sin buscarte ni escribir nada.
+            Una tarjeta o una base en L para el mostrador de tu negocio. Tus
+            clientes la tocan con el celular y se les abre directo, sin buscarte
+            ni escribir nada.
             En la mayoría de celulares no hace falta descargar ninguna app, y
             atrás lleva un código QR para los que no la leen.
           </p>
