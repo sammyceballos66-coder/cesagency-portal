@@ -277,9 +277,9 @@ escrita en su prompt.
 ```
 app/
   page.tsx              Hero → Servicios → Showcase → Plans → ComoFunciona →
-                        FichaGoogle → Contenido → TarjetaNfc → Recepcionista →
-                        Preguntas → SignUp
-                        (+ Header, Footer)
+                        Adicionales (pestañas: Recepcionista | FichaGoogle |
+                        Contenido | TarjetaNfc) → Preguntas → SignUp
+                        (+ Header, Footer, BotonWhatsApp)
   r/[numero]/           desvío de las tarjetas NFC (QR y chip) → tabla tarjetas_nfc
   admin/                página privada con clave: asignar tarjetas NFC
   tarjeta-sin-activar/  a donde cae una tarjeta sin vender o si la base falla
@@ -362,6 +362,21 @@ no están desplegadas. Sus repos se crearon el 19 de agosto de 2026 —antes
 vivían únicamente en el disco de Samuel, sin respaldo en ningún lado.
 
 ## Diseño
+
+**Servicios adicionales en pestañas (3 dic 2026).** Ficha de Google,
+contenido, tarjeta NFC y recepcionista eran cuatro secciones completas
+seguidas (la portada llegaba a once). Ahora van en un solo bloque,
+`components/sections/Adicionales.tsx`, y se ve una a la vez. Los ids
+(`#recepcionista`, `#tarjeta-nfc`...) **ya no están en las secciones** sino
+en anclas vacías arriba del bloque: una sección escondida mide cero y el
+salto se iba arriba del todo. Un clic en esos enlaces cambia la pestaña en
+fase de captura, antes de que Lenis calcule el salto, y si la página abre con
+ese hash (como `/r/muestra` → `/#tarjeta-nfc`) se escoge esa pestaña. Si
+agregas un servicio adicional, va como pestaña nueva ahí, no como sección
+suelta.
+
+**Botón fijo de WhatsApp en celular** (`components/BotonWhatsApp.tsx`):
+aparece después de la primera pantalla y solo por debajo de 768 px.
 
 El sitio se rediseñó el 10 de septiembre de 2026 porque se veía genérico.
 Lo que lo hacía verse así, y lo que se hizo:

@@ -55,7 +55,6 @@ export function Contenido() {
   return (
     <section
       ref={scope}
-      id="contenido"
       className="relative z-1 bg-navy text-white overflow-hidden"
       style={{
         // Dominante dorada, al revés que la sección del trabajo web, que tira

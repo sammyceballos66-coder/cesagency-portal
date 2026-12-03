@@ -40,7 +40,7 @@ const REGLAS = [
 
 export function FichaGoogle() {
   return (
-    <section id="ficha-google" className="relative z-1 pb-[72px] md:pb-[104px]">
+    <section className="relative z-1 pb-[72px] md:pb-[104px]">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-11 lg:gap-16 items-start">
         <div>
           <div className="eyebrow mb-5">Servicio de ficha de Google</div>

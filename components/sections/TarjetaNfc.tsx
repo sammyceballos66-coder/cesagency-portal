@@ -132,7 +132,7 @@ export function TarjetaNfc() {
   );
 
   return (
-    <section ref={scope} id="tarjeta-nfc" className="relative z-1 pt-[72px] pb-[56px] md:pt-[104px] md:pb-[72px]">
+    <section ref={scope} className="relative z-1 pt-[72px] pb-[56px] md:pt-[104px] md:pb-[72px]">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 lg:gap-16 items-center">
         <div className="nfc-escena relative mx-auto w-full max-w-[420px]">
           {/* Resplandor detrás para que la tarjeta no quede plana sobre el fondo.

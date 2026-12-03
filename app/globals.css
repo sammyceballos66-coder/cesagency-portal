@@ -419,6 +419,13 @@ h3,
 section[id] {
   scroll-margin-top: 88px;
 }
+/* Anclas de los servicios adicionales (#recepcionista, #tarjeta-nfc...): van
+   vacías arriba del bloque de pestañas, ver components/sections/Adicionales.tsx. */
+.ancla {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 88px;
+}
 
 /* ---- tarjeta NFC: cambio de diseño -------------------------------------- */
 /* Entrada corta al cambiar de diseño en el selector. Corta a propósito: es

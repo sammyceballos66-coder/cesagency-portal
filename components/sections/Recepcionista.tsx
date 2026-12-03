@@ -48,7 +48,7 @@ const REGLAS = [
 
 export function Recepcionista() {
   return (
-    <section id="recepcionista" className="relative z-1 pb-[72px] md:pb-[104px]">
+    <section className="relative z-1 pb-[72px] md:pb-[104px]">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-11 lg:gap-16 items-start">
         <div>
           <div className="eyebrow mb-5">Nuevo · Recepcionista con IA</div>

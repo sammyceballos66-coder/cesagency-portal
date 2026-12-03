@@ -4,13 +4,11 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
 import { Plans } from "@/components/sections/Plans";
-import { Contenido } from "@/components/sections/Contenido";
-import { TarjetaNfc } from "@/components/sections/TarjetaNfc";
 import { Servicios } from "@/components/sections/Servicios";
 import { ComoFunciona } from "@/components/sections/ComoFunciona";
-import { FichaGoogle } from "@/components/sections/FichaGoogle";
+import { Adicionales } from "@/components/sections/Adicionales";
+import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Preguntas } from "@/components/sections/Preguntas";
-import { Recepcionista } from "@/components/sections/Recepcionista";
 import { SignUp } from "@/components/sections/SignUp";
 import { Footer } from "@/components/sections/Footer";
 import { promoParaLaPagina } from "@/lib/business";
@@ -69,28 +67,22 @@ export default function Home() {
           <div className="max-w-[1180px] mx-auto px-7">
             <Plans promo={promo} />
             <ComoFunciona />
-            {/* Clara, antes de la banda oscura de contenido: queda cerca de
-                las páginas, que es con lo que más se compara. */}
-            <FichaGoogle />
           </div>
 
-          {/* Va después de los planes a propósito: es un servicio adicional,
-              así que primero se ve lo principal y luego lo que se le suma. */}
-          <Contenido />
+          {/* Ficha de Google, contenido, tarjeta NFC y recepcionista, en un
+              solo bloque con pestañas: antes eran cuatro secciones completas
+              seguidas. Va de borde a borde porque contenido es una banda
+              oscura; las otras tres se meten en la caja de 1180 px solas. */}
+          <Adicionales />
 
           <div className="max-w-[1180px] mx-auto px-7">
-            {/* Banda clara después de la oscura del contenido: la página
-                alterna de valor en vez de juntar dos secciones iguales. */}
-            <TarjetaNfc />
-            {/* El servicio más nuevo: después de lo que ya se vende y antes
-                del registro. */}
-            <Recepcionista />
             <Preguntas />
             <SignUp />
           </div>
         </main>
         <Footer />
       </div>
+      <BotonWhatsApp />
     </>
   );
 }
