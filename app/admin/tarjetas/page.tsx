@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { haySesion } from "@/lib/admin-sesion";
 import { supabase } from "@/lib/supabase";
@@ -33,11 +34,16 @@ export default async function Tarjetas({
             <div className="text-[11px] uppercase tracking-[0.12em] text-white/60">CES · Privado</div>
             <h1 className="text-[22px] font-bold">Mis tarjetas</h1>
           </div>
-          <form action={accionSalir}>
-            <button type="submit" className="text-[13px] text-white/70 hover:text-white underline underline-offset-4">
-              Salir
-            </button>
-          </form>
+          <div className="flex items-center gap-4 text-[13px]">
+            <Link href="/admin/llamadas" className="text-white/70 hover:text-white underline underline-offset-4">
+              Llamadas
+            </Link>
+            <form action={accionSalir}>
+              <button type="submit" className="text-white/70 hover:text-white underline underline-offset-4">
+                Salir
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 

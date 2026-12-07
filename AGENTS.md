@@ -272,6 +272,43 @@ permite estas tarjetas pero prohíbe filtrar a quién se le pide la reseña y da
 cualquier cosa a cambio. El agente de WhatsApp tiene la misma prohibición
 escrita en su prompt.
 
+### Llamadas en frío con IA (herramienta interna, 6 dic 2026)
+
+No es un servicio que se vende: es el agente que **le vende a CES**. Reemplaza
+el Excel de Emiliano. Un agente de ElevenLabs llama a los prospectos de la
+tabla `prospectos_llamadas` (`supabase/llamadas.sql`), y al colgar ElevenLabs
+avisa a `/api/llamadas/webhook` con el resultado. Samuel ve todo en
+`/admin/llamadas` (misma clave que las tarjetas).
+
+- **Reglas en `lib/llamadas.ts`**: solo lunes a viernes sin festivos, desde
+  las 9:00; restaurantes hasta las 11:15 y los demás hasta las 12:45. Quien
+  dice que no pasa a `no_interesado` y no se vuelve a llamar. Máximo **3
+  intentos** sin hablar con nadie (`sin_respuesta`); después queda un
+  WhatsApp a mano. **Festivos escritos a mano hasta 2027**: agregar los de
+  2028 antes de que se acabe 2027.
+- **El cron** (`/api/llamadas/tanda`, 13:00 UTC = 8 a. m., lunes a viernes)
+  manda una sola tanda a ElevenLabs (`batch-calling`) programada para las
+  9:00, de a una llamada, restaurantes primero. Exige `CRON_SECRET` siempre
+  (a diferencia del resumen diario): sin él cualquiera pondría a gastar
+  minutos al agente. `LLAMADAS_ACTIVAS=si` es el interruptor.
+- **El webhook verifica la firma** `ElevenLabs-Signature` (HMAC del cuerpo
+  crudo, máximo 30 min) y descarta lo de otros agentes (las demos de las
+  recepcionistas están en la misma cuenta). Lo que dijo el que contestó pasa
+  por `textoSeguro()`. El `conversation_id` es único: un aviso repetido no
+  cuenta otro intento.
+- **WhatsApp a mano, a propósito**: el panel abre wa.me con el mensaje ya
+  escrito (`mensajeMuestra`, `mensajeSinRespuesta`) y Samuel lo envía. Mandarlo
+  solo exige la API de Meta, que sigue sin verificar.
+- **El agente se presenta como asistente virtual de CES**: la llamada misma
+  es la demo de la recepcionista. Los valores del campo `resultado` de la
+  recolección de datos en ElevenLabs tienen que ser los de `RESULTADOS`.
+- **Llama desde un número de Twilio**, no desde el 312 778 0076 de CES: ese es
+  de la app WhatsApp Business y no sirve para llamadas de un agente.
+- Los prospectos se importaron con `CES - Prospectos/importar-prospectos-llamadas.sql`
+  (fuera del repo: son 528 teléfonos). Los que ya llamó una persona quedaron
+  pausados o cerrados con la nota del Excel; la tanda 2 (Emmanuel) pausada
+  hasta tener sus resultados.
+
 ## Estructura
 
 ```
@@ -281,7 +318,7 @@ app/
                         Contenido | TarjetaNfc) → Preguntas → SignUp
                         (+ Header, Footer, BotonWhatsApp)
   r/[numero]/           desvío de las tarjetas NFC (QR y chip) → tabla tarjetas_nfc
-  admin/                página privada con clave: asignar tarjetas NFC
+  admin/                página privada con clave: tarjetas NFC y llamadas
   tarjeta-sin-activar/  a donde cae una tarjeta sin vender o si la base falla
   terminos/             términos de servicio (pública, enlazada en el footer)
   privacidad/           política de privacidad (pública, enlazada en el footer)
@@ -291,6 +328,8 @@ app/
     register/           formulario "Regístrate" → tabla registrations (Supabase)
     whatsapp/           webhook de Twilio → agente de ventas (Claude)
     whatsapp/digest/    cron diario 1am UTC → resumen de leads a los fundadores
+    llamadas/tanda/     cron lun-vie 8 a. m. → tanda de llamadas del agente
+    llamadas/webhook/   ElevenLabs avisa cómo terminó cada llamada
 components/
   Header.tsx            nav sticky, logo, CTA a #registro
   HeroVisual.tsx        composición del hero: celular + tarjeta NFC + aviso de cita
