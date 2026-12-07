@@ -12,7 +12,9 @@ nombres y valores que espera `app/api/llamadas/webhook`.
 - **Idioma**: español.
 - **Primer mensaje** (el agente habla primero):
 
-  > Buenos días, ¿hablo con {{negocio}}? Le habla Sofía, la asistente virtual de CES Agencia, de Pereira.
+  > Buenos días, le habla Sofía, la asistente virtual de CES Agencia, de Pereira. Le cuento que esta llamada se graba. ¿Hablo con {{negocio}}?
+
+  El aviso de grabación lo pidió Samuel (6 dic 2026): ElevenLabs graba y transcribe todo.
 
 - **Variables dinámicas** que manda cada tanda: `negocio`, `tipo`, `ciudad`,
   `opiniones`, `oferta`, `ya_llamamos` (si / no), `prospecto_id`.
@@ -32,9 +34,13 @@ nombres y valores que espera `app/api/llamadas/webhook`.
 
 ## Webhook
 
-Workspace → Webhooks → post-call: `https://www.cesagencia.co/api/llamadas/webhook`,
-con los eventos de transcripción y de falla al iniciar la llamada. El secreto
-que muestra va a `ELEVENLABS_WEBHOOK_SECRETO` en Vercel.
+Creado el 6 dic 2026 como webhook **por defecto del espacio de trabajo**
+("CES llamadas en frío", HMAC), en Settings → Post-Call Webhook, con los eventos
+*Transcript* y *Call Initiation Failures*, y **sin la transcripción en el JSON**
+(la página solo usa el resumen y la recolección de datos). Las demos de las
+recepcionistas también le avisan; la ruta las descarta por `agent_id`. El
+secreto está en `ELEVENLABS_WEBHOOK_SECRETO` en Vercel; ElevenLabs no lo vuelve
+a mostrar: si se pierde, se borra el webhook y se crea otro.
 
 ⚠️ Los precios del prompt están copiados de `lib/business.ts` (precios de
 lista, 6 dic 2026). Si cambian allá o abre una promoción, hay que cambiarlos

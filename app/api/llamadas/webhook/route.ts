@@ -40,7 +40,10 @@ export async function POST(request: Request) {
   // Solo nos importa el agente de ventas: el webhook puede ser del espacio de
   // trabajo entero, y las demos de las recepcionistas también terminan llamadas.
   const agente = process.env.ELEVENLABS_AGENTE_LLAMADAS;
-  if (agente && data.agent_id !== agente) return Response.json({ ignorado: "otro agente" });
+  // Si el aviso no trae agent_id (puede pasar en las fallas de llamada), no se
+  // descarta: fallaLlamada() igual solo toca un prospecto si el número marcado
+  // está en la tabla.
+  if (agente && data.agent_id && data.agent_id !== agente) return Response.json({ ignorado: "otro agente" });
 
   if (evento.type === "post_call_transcription") return terminoLlamada(data);
   if (evento.type === "call_initiation_failure") return fallaLlamada(data);
