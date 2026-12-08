@@ -272,6 +272,46 @@ permite estas tarjetas pero prohíbe filtrar a quién se le pide la reseña y da
 cualquier cosa a cambio. El agente de WhatsApp tiene la misma prohibición
 escrita en su prompt.
 
+### Bot de reservas por WhatsApp, "Reservas CES" (8 dic 2026)
+
+Parte de la estrategia de tres canales que se vende a los negocios: página y
+panel, asistentes de IA (ChatGPT, Claude), y un **solo número de WhatsApp para
+todos los negocios de CES**. El número lo crea el papá de Samuel en su
+portafolio verificado de Meta (junto a aicontador bot y Lenansa). El 312 de
+CES sigue en la app WhatsApp Business: no tiene nada que ver con esto.
+
+- **El bot no sabe de reservas.** Cada sitio de cliente expone sus
+  herramientas en `/api/canales` (hoy solo Quality Barber Shop; ver su
+  AGENTS.md) con sus propias reglas. El bot (`lib/reservas/`) solo decide de
+  qué negocio es el cliente y le pasa a Claude las herramientas de ese sitio.
+- **De qué negocio es:** el botón de WhatsApp de cada página abre el chat con
+  `saludo` ya escrito ("Hola, quiero reservar en Quality Barber Shop") y
+  `negocioNombrado()` lo reconoce. Después queda guardado por número en
+  `reservas_conversaciones`. Si no se sabe, el bot pregunta (`elegir_negocio`).
+  Con un solo negocio activo, se usa ese.
+- **El número del cliente sale de Meta, nunca del modelo.** Se manda como
+  `telefono_verificado` al sitio: con él `mis_citas` no pide correo y el sitio
+  reconoce a los barberos (`mi_agenda`). Por eso el webhook verifica la firma
+  `X-Hub-Signature-256` con el App Secret: sin ella, cualquiera podría escribir
+  "desde" el número de otro y ver sus citas.
+- Responde 200 de una y atiende con `after()` (Meta reintenta si tardamos).
+  `reservas_mensajes_vistos` evita contestar o reservar dos veces el mismo
+  reintento.
+- Entre mensajes se guarda **solo el texto** (40 turnos, 20 al modelo): ni
+  herramientas ni razonamiento. Las horas libres de hace un rato pueden ya no
+  servir, y que las vuelva a pedir es lo correcto.
+- Modelo: `claude-opus-5-5` con esfuerzo bajo y respaldo automático
+  (`fallbacks`) si se niega por un falso positivo. `RESERVAS_MODELO` lo cambia
+  sin tocar código (por ejemplo `claude-haiku-5-5`, mucho más barato, si las
+  pruebas reales dicen que alcanza).
+- **Solo reservas.** Meta no permite asistentes de IA de uso general en la API
+  desde enero de 2026; el prompt se lo prohíbe al bot.
+- Prueba sin Meta ni Claude: `scripts/probar-bot-reservas.mts` (necesita Quality
+  corriendo en local en el puerto 3105 con `CANALES_SECRETO=prueba-local`;
+  crea una cita de prueba y la borra).
+- **El SQL va antes que el webhook:** `supabase/reservas-bot.sql`.
+- Para sumar un negocio: comentario arriba de `lib/reservas/negocios.ts`.
+
 ### Llamadas en frío con IA (herramienta interna, 6 dic 2026)
 
 No es un servicio que se vende: es el agente que **le vende a CES**. Reemplaza
@@ -328,6 +368,7 @@ app/
     register/           formulario "Regístrate" → tabla registrations (Supabase)
     whatsapp/           webhook de Twilio → agente de ventas (Claude)
     whatsapp/digest/    cron diario 1am UTC → resumen de leads a los fundadores
+    reservas/whatsapp/  webhook de Meta del bot "Reservas CES" (apagado sin sus variables)
     llamadas/tanda/     cron lun-vie 8 a. m. → tanda de llamadas del agente
     llamadas/webhook/   ElevenLabs avisa cómo terminó cada llamada
 components/
