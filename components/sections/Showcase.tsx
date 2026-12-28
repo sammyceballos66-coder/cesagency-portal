@@ -34,12 +34,13 @@ export function Showcase() {
 
   return (
     <section
+      id="trabajo"
       ref={scope}
-      className="relative z-1 bg-navy text-white overflow-hidden"
+      className="relative z-1 bg-navy text-white overflow-hidden border-t border-white/8"
       style={{
         // Bandas de luz muy tenues para que el azul profundo no quede plano.
         backgroundImage:
-          "radial-gradient(ellipse 900px 500px at 8% 0%, rgba(61,107,255,0.20), transparent 60%), radial-gradient(ellipse 700px 500px at 100% 100%, rgba(240,180,41,0.13), transparent 60%)",
+          "radial-gradient(ellipse 900px 500px at 8% 0%, rgba(51,85,214,0.14), transparent 60%), radial-gradient(ellipse 700px 500px at 100% 100%, rgba(240,180,41,0.13), transparent 60%)",
       }}
     >
       <div className="max-w-[1180px] mx-auto px-7 py-[70px] md:py-[104px]">

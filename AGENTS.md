@@ -353,7 +353,7 @@ avisa a `/api/llamadas/webhook` con el resultado. Samuel ve todo en
 
 ```
 app/
-  page.tsx              Hero → Servicios → Showcase → Plans → ComoFunciona →
+  page.tsx              [apertura oscura: Hero → Canales] → Showcase → Plans → ComoFunciona →
                         Adicionales (pestañas: Recepcionista | FichaGoogle |
                         Contenido | TarjetaNfc) → Preguntas → SignUp
                         (+ Header, Footer, BotonWhatsApp)
@@ -376,7 +376,7 @@ components/
   HeroVisual.tsx        composición del hero: celular + tarjeta NFC + aviso de cita
   PromoBar.tsx          franja de promoción, encima del header
   SmoothScroll.tsx      Lenis + sync con ScrollTrigger de GSAP
-  sections/             Hero, Servicios, Showcase, Plans, ComoFunciona,
+  sections/             Hero, Canales, Showcase, Plans, ComoFunciona,
                         FichaGoogle, Contenido, TarjetaNfc, Recepcionista,
                         Preguntas, SignUp, Footer
 hooks/useTilt.ts        efecto tilt 3D en tarjetas
@@ -442,6 +442,35 @@ no están desplegadas. Sus repos se crearon el 19 de agosto de 2026 —antes
 vivían únicamente en el disco de Samuel, sin respaldo en ningún lado.
 
 ## Diseño
+
+**Rediseño "más premium" y los tres canales (28 dic 2026, pedido de Samuel).**
+
+- La portada abre con una **apertura oscura** (`.noche` en `globals.css`, casi
+  negro con resplandor dorado): el inicio y la sección `Canales` van juntos de
+  borde a borde, y siguen con la banda de Quality (`#trabajo`).
+- **Los tres canales** salen de `CANALES` en `lib/business.ts`: página web con
+  panel (la base, funciona), conector para ChatGPT y bot de WhatsApp con panel
+  (adicionales). Los dos últimos tienen `disponible: false`: dicen
+  "Próximamente", **no llevan precio ni fecha**, y el agente de ventas recibe la
+  misma regla. El 28 de diciembre ninguno existía todavía: el conector no está
+  hecho y el bot "Reservas CES" sigue apagado y sin panel de chats. Cuando uno
+  salga, se cambia ahí (y las dos preguntas frecuentes de canales).
+- `components/sections/Canales.tsx`: en computador el celular se queda quieto
+  con `position: sticky` (no con pin de ScrollTrigger, a propósito) y cambia de
+  pantalla según el bloque activo; en celular cada bloque lleva su pantalla.
+  Las pantallas usan "Tu negocio", no un cliente real, sin logos de OpenAI ni
+  de WhatsApp y sin cifras.
+- **Se quitó la grilla de cinco servicios** (`Servicios.tsx`): repetía las
+  pestañas de abajo, que ahora se llaman "Más servicios" (`#servicios`).
+- Tokens: base marfil cálido (`--void: #f6f4ef`) en vez de blanco azulado,
+  azul zafiro menos eléctrico, bandas casi negras. `.btn-primary` es negro y
+  los botones tienen radio de 12 px, no píldora. `.eyebrow` es neutra con punto
+  dorado. Sin emojis (el 🎁 de `PrimerMesGratis` pasó a un chulo).
+- El header es oscuro siempre, con el logo en blanco por filtro CSS
+  (`brightness-0 invert`): el logo original tiene la "S" casi negra y sobre la
+  apertura no se leía.
+
+Lo de abajo es la historia anterior; donde choque con esto, manda esto.
 
 **Servicios adicionales en pestañas (3 dic 2026).** Ficha de Google,
 contenido, tarjeta NFC y recepcionista eran cuatro secciones completas

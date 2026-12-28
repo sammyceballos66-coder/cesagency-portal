@@ -5,6 +5,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useTilt } from "@/hooks/useTilt";
 import { PrimerMesGratis } from "@/components/PrimerMesGratis";
 import {
+  CANALES,
   PLANS,
   BUSINESS,
   formatCOP,
@@ -150,7 +151,7 @@ function PlanCard({
             "Página informativa" le dice algo a cualquiera, "Plan Esencial" no. */}
         <div
           className={`text-[12px] font-semibold uppercase tracking-[0.13em] mb-2 ${
-            featured ? "text-gold" : "text-blue-bright"
+            featured ? "text-gold" : "text-gold-deep"
           }`}
         >
           {plan.tagline}
@@ -271,6 +272,33 @@ export function Plans({ promo }: { promo: PromoActiva | null }) {
             promoLive={promoLive}
           />
         ))}
+      </div>
+
+      {/* Los otros dos canales, como adicionales de la página (28 dic 2026).
+          Salen de CANALES en lib/business.ts: mientras no funcionen dicen
+          "Próximamente" y no llevan precio. */}
+      <div className="mt-7 lg:mt-9 rounded-[20px] border border-line bg-white/50 p-6 md:p-7">
+        <div className="text-[12px] font-semibold uppercase tracking-[0.13em] text-ink-faint mb-4">
+          Para sumarle a tu página
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+          {CANALES.filter((c) => c.tipo === "adicional").map((c) => (
+            <div key={c.id} className="flex flex-col gap-1.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-[17px] font-bold text-ink">{c.nombre}</h3>
+                {!c.disponible && (
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold-deep border border-gold/50 bg-gold-bg rounded-full px-2 py-0.5">
+                    Próximamente
+                  </span>
+                )}
+              </div>
+              <p className="text-[14px] leading-[1.6] text-ink-muted">{c.resumen}</p>
+            </div>
+          ))}
+        </div>
+        <a href="#canales" className="inline-flex items-center gap-1.5 mt-5 text-[13.5px] font-semibold text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">
+          Ver cómo funcionan los canales
+        </a>
       </div>
     </section>
   );

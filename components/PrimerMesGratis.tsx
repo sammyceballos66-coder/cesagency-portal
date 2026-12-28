@@ -21,7 +21,11 @@ export function PrimerMesGratis({
         oscuro ? "bg-white/12 text-white" : "bg-accent-green-bg text-accent-green"
       } ${className}`}
     >
-      🎁 {texto}
+      {/* Sin emoji desde el 28 dic 2026: el regalito se veía de plantilla. */}
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      {texto}
     </div>
   );
 }

@@ -37,6 +37,16 @@ const PREGUNTAS: { p: string; r: string }[] = [
     p: "Para manejar mi ficha de Google, ¿necesitan mi contraseña?",
     r: `No, y nunca te la vamos a pedir. Desde tu cuenta de Google nos agregas como administradores de tu perfil, y la ficha sigue siendo tuya. Si cancelas, nos quitas el acceso y la ficha queda tal como está. El montaje vale ${formatCOP(FICHA_GOOGLE.montaje)} e incluye una tarjeta NFC de reseñas; la mensualidad, ${formatCOP(FICHA_GOOGLE.mensual)}. No compramos ni inventamos reseñas, y no prometemos el primer lugar en Google.`,
   },
+  // Los dos canales que todavía no existen (28 dic 2026). Sin fecha ni precio
+  // a propósito: ver CANALES en lib/business.ts. Cuando salgan, esto cambia.
+  {
+    p: "¿Cómo funciona reservar por ChatGPT?",
+    r: "Es un canal que estamos preparando y todavía no está disponible. Tu cliente le pide la cita a ChatGPT, le aparece una tarjeta con tus servicios y tus horas libres, y la cita cae en la misma agenda de tu página. Para usarlo, tu cliente tiene que tener ChatGPT y activar tu conector una vez. Es un adicional: no reemplaza a la página. Si te interesa, escríbenos y te avisamos cuando esté.",
+  },
+  {
+    p: "¿El bot de WhatsApp contesta cualquier cosa?",
+    r: "No. Es un canal que estamos preparando y todavía no está disponible. Va a atender solo los temas de tu negocio: citas, horarios y servicios, y siempre se presenta como asistente virtual. En tu panel vas a ver cada conversación y podrás tomar el chat tú mismo cuando quieras.",
+  },
   {
     p: "¿La recepcionista con IA se hace pasar por una persona?",
     r: `No. Suena natural, pero siempre se presenta como la asistente virtual de tu negocio. Solo responde con la información que tú le das, y si no sabe algo, toma el recado y te avisa. ${RECEPCIONISTA.montaje ? `El montaje vale ${formatCOP(RECEPCIONISTA.montaje)} y la mensualidad` : "El montaje es gratis y el primer mes también: después pagas la mensualidad,"} ${formatCOP(RECEPCIONISTA.mensual)}, con ${RECEPCIONISTA.minutosIncluidos} minutos de llamadas incluidos; cada minuto adicional vale ${formatCOP(RECEPCIONISTA.minutoExtra)}.`,
@@ -54,7 +64,7 @@ export function Preguntas() {
           </h2>
           <p className="text-[15px] leading-[1.65] text-ink-muted">
             El detalle completo está en los{" "}
-            <a href="/terminos" className="text-blue-bright underline underline-offset-2 hover:no-underline">
+            <a href="/terminos" className="text-ink underline underline-offset-2 hover:no-underline">
               términos de servicio
             </a>
             , escritos en lenguaje corriente.

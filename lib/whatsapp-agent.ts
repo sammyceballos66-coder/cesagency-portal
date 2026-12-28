@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import {
   BUSINESS,
+  CANALES,
   CONTENIDO,
   FICHA_GOOGLE,
   PLANS,
@@ -22,7 +23,20 @@ function buildAdicionalesText(): string {
     `Ficha de Google (Perfil de Negocio en Google Maps): montaje de ${formatCOP(FICHA_GOOGLE.montaje)} COP, pago único que incluye una tarjeta NFC de reseñas, más ${formatCOP(FICHA_GOOGLE.mensual)} COP al mes. El montaje incluye: ${FICHA_GOOGLE.montajeIncluye.join("; ").toLowerCase()}. Cada mes: ${FICHA_GOOGLE.mesIncluye.join("; ").toLowerCase()}. Nunca pedimos la contraseña de Google: el dueño nos agrega como administradores y la ficha sigue siendo suya. NO prometas el primer lugar en Google ni una cantidad de reseñas o de clientes.`,
     `Tarjeta NFC: pago único de ${formatCOP(TARJETA_NFC.precio)} COP cada tarjeta, sin descuento por cantidad (dos son ${formatCOP(TARJETA_NFC.precio * 2)}, tres ${formatCOP(TARJETA_NFC.precio * 3)}). El precio es el mismo para cualquier diseño: Google (reseñas), WhatsApp, Facebook, Instagram o TikTok. También hay una base en L que se para sola en el mostrador: ${formatCOP(TARJETA_NFC.baseL.precio)} COP, con un diseño hecho para ese negocio (su logo y sus colores, incluido en el precio), y también se toca con el celular y lleva QR. La base en L más una tarjeta: ${formatCOP(TARJETA_NFC.baseL.combo)} COP. Es una tarjeta para el mostrador que el cliente del negocio toca con el celular y lo lleva a: ${TARJETA_NFC.destinos.join("; ").toLowerCase()}. Por detrás lleva un código QR que lleva al mismo lugar, para los celulares que no leen NFC. Es del cliente y no depende de ninguna mensualidad. Se entrega configurada, y si el negocio cambia de enlace se actualiza sin cambiar la tarjeta.`,
     `Recepcionista con IA (servicio nuevo): un asistente de voz que contesta las llamadas del negocio cuando nadie alcanza, con voz natural en español de Colombia. ${RECEPCIONISTA.montaje ? `Montaje de ${formatCOP(RECEPCIONISTA.montaje)} COP, pago único, más` : "El montaje es GRATIS; solo se paga"} ${formatCOP(RECEPCIONISTA.mensual)} COP al mes, con ${RECEPCIONISTA.minutosIncluidos} minutos de llamadas incluidos; cada minuto adicional vale ${formatCOP(RECEPCIONISTA.minutoExtra)} COP. El montaje incluye: ${RECEPCIONISTA.montajeIncluye.join("; ").toLowerCase()}. Cada mes: ${RECEPCIONISTA.mesIncluye.join("; ").toLowerCase()}. Siempre se presenta como asistente virtual: NUNCA digas que se hace pasar por una persona ni que nadie va a notar que es IA. Sirve sobre todo a negocios donde los clientes llaman: restaurantes, consultorios, veterinarias, talleres, barberías. No prometas una cantidad de clientes ni de reservas.`,
+    buildCanalesText(),
   ].join("\n");
+}
+
+// Los canales que todavía no funcionan salen como "próximamente" y sin precio,
+// igual que en la página. El agente no puede prometer fecha ni cotizarlos.
+function buildCanalesText(): string {
+  const listos = CANALES.filter((c) => c.disponible).map((c) => c.nombre);
+  const pronto = CANALES.filter((c) => !c.disponible).map((c) => `${c.nombre} (${c.resumen.toLowerCase()})`);
+  return `Canales de reserva: ${listos.join(", ")} ya funciona${listos.length > 1 ? "n" : ""} (es la página del Plan Reservas). ${
+    pronto.length
+      ? `Próximamente, como adicionales a la página: ${pronto.join("; ")}. Todavía NO están disponibles: no les des precio ni fecha, no digas que ya funcionan; si alguien se interesa, ofrécele anotarlo y que el equipo le avise.`
+      : ""
+  }`;
 }
 
 export type ConversationMessage = { role: "user" | "assistant"; content: string };

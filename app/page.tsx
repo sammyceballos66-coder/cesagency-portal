@@ -4,7 +4,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Hero } from "@/components/sections/Hero";
 import { Showcase } from "@/components/sections/Showcase";
 import { Plans } from "@/components/sections/Plans";
-import { Servicios } from "@/components/sections/Servicios";
+import { Canales } from "@/components/sections/Canales";
 import { ComoFunciona } from "@/components/sections/ComoFunciona";
 import { Adicionales } from "@/components/sections/Adicionales";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
@@ -54,12 +54,15 @@ export default function Home() {
           {/* El ancho lo controla cada bloque, no un contenedor único: la
               sección del trabajo va de borde a borde con fondo oscuro, y
               las demás quedan dentro de la caja de 1180 px. */}
-          <div className="max-w-[1180px] mx-auto px-7">
-            <Hero />
-            {/* Todo el catálogo en la primera pantalla después del hero: antes
-                había que bajar hasta el final para saber que CES también
-                hace contenido y tarjetas. */}
-            <Servicios promo={promo} />
+          {/* Apertura oscura (28 dic 2026): inicio y los tres canales sobre
+              el mismo fondo casi negro, de borde a borde. Reemplazó a la
+              grilla de cinco servicios, que repetía lo que dicen las
+              pestañas de "Más servicios" más abajo. */}
+          <div className="noche">
+            <div className="max-w-[1180px] mx-auto px-7">
+              <Hero />
+            </div>
+            <Canales />
           </div>
 
           <Showcase />

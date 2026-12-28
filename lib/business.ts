@@ -65,6 +65,10 @@ export const PLANS: Plan[] = [
       "Animaciones sutiles y agradables en la página",
       "Personalizado a tu gusto",
       "Motor de agendamiento de citas dinámico y automático",
+      // 28 dic 2026: el panel es el canal 1 de la página nueva ("página web
+      // con panel"); el de Quality Barber Shop ya muestra agenda, equipo y
+      // ganancias.
+      "Panel para ver tu agenda, tu equipo y tus ganancias",
     ],
   },
 ];
@@ -658,3 +662,65 @@ export function formatoCelular(numero: string): string {
   const local = numero.replace(/^57/, "");
   return `${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
 }
+
+// ---------------------------------------------------------------------------
+// Los tres canales de reserva (28 dic 2026)
+// ---------------------------------------------------------------------------
+// Por dónde le reservan los clientes al negocio. Todos caen en la misma agenda
+// y el mismo panel de la página: la página es la base y los otros dos se
+// conectan a ella (por /api/canales de cada sitio, ver AGENTS.md).
+//
+// `disponible: false` pinta "Próximamente" y NO muestra precio. Así están el
+// conector de ChatGPT y el bot de WhatsApp con panel: el 28 de diciembre de
+// 2026 ninguno de los dos funciona todavía (el conector no existe y el bot
+// "Reservas CES" sigue apagado esperando a Meta, sin panel de chats). Cuando
+// uno esté listo y Samuel dé el precio, se cambia aquí y la página y el agente
+// de ventas lo dicen solos. No prometas una fecha: anunciarla le da al cliente
+// una razón para esperar, y si se corre, se pierde credibilidad.
+export type Canal = {
+  id: "web" | "chatgpt" | "whatsapp";
+  nombre: string;
+  /** Una línea: qué es. */
+  resumen: string;
+  /** Lo que gana el dueño del negocio. */
+  detalle: string;
+  /** Para quién sirve, dicho sin adornos (incluye el límite si lo hay). */
+  paraQuien: string;
+  disponible: boolean;
+  /** "base" = el canal principal; "adicional" = se suma a la página. */
+  tipo: "base" | "adicional";
+};
+
+export const CANALES: Canal[] = [
+  {
+    id: "web",
+    nombre: "Página web con panel",
+    resumen: "Tu página con citas automáticas y un panel para manejar el negocio.",
+    detalle:
+      "Tus clientes escogen servicio, profesional y hora en menos de un minuto. Tú ves tu agenda, tu equipo y tus ganancias en un solo panel.",
+    paraQuien: "La base para cualquier negocio que vive de citas. Los otros dos canales se conectan a ella.",
+    disponible: true,
+    tipo: "base",
+  },
+  {
+    id: "chatgpt",
+    nombre: "Conector para ChatGPT",
+    resumen: "Tu negocio dentro de ChatGPT.",
+    detalle:
+      "Tu cliente escribe «resérvame un corte el sábado» y dentro del chat le aparece una tarjeta con tus servicios y tus horas libres. Toca una y la cita cae en tu agenda.",
+    paraQuien:
+      "Para negocios cuyos clientes ya usan ChatGPT. El cliente tiene que activar tu conector una vez. No reemplaza a la página: se suma a ella.",
+    disponible: false,
+    tipo: "adicional",
+  },
+  {
+    id: "whatsapp",
+    nombre: "Bot de WhatsApp con panel",
+    resumen: "Un bot que contesta y agenda por WhatsApp a cualquier hora.",
+    detalle:
+      "Responde y reserva mientras tú atiendes. En tu panel ves cada conversación y puedes tomar el chat tú mismo cuando quieras.",
+    paraQuien: "Para negocios que reciben muchos mensajes por WhatsApp. Solo atiende temas de tu negocio: citas, horarios y servicios.",
+    disponible: false,
+    tipo: "adicional",
+  },
+];

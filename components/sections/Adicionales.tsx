@@ -110,18 +110,18 @@ export function Adicionales() {
   }, [activa]);
 
   return (
-    <section id="adicionales" className="relative z-1 pb-[72px] md:pb-[104px]">
+    <section id="servicios" className="relative z-1 pb-[72px] md:pb-[104px]">
       {PESTANAS.map((p) => (
         <span key={p.clave} id={p.clave} className="ancla" aria-hidden="true" />
       ))}
 
       <div className="max-w-[1180px] mx-auto px-7">
-        <div className="eyebrow mb-5">Servicios adicionales</div>
-        <h2 className="text-[clamp(26px,3.6vw,40px)] font-bold leading-[1.1] text-ink max-w-[22ch] mb-3">
-          Escoge uno y te mostramos cómo funciona
+        <div className="eyebrow mb-5">Más servicios</div>
+        <h2 className="text-[clamp(28px,4vw,46px)] font-bold leading-[1.06] text-ink max-w-[20ch] mb-3">
+          Lo que suma a tu página, o funciona sin ella
         </h2>
-        <p className="text-[15.5px] leading-[1.65] text-ink-muted max-w-[56ch] mb-8">
-          Cada uno se contrata por separado, con o sin página.
+        <p className="text-[16px] leading-[1.65] text-ink-muted max-w-[56ch] mb-8">
+          Cada uno se contrata por separado. Escoge uno y te mostramos cómo funciona.
         </p>
 
         <div
@@ -141,7 +141,7 @@ export function Adicionales() {
                 aria-controls={`panel-${p.clave}`}
                 onClick={() => setActiva(p.clave)}
                 className={`relative flex items-center justify-center gap-2 rounded-full px-2 sm:px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold leading-tight text-center transition-colors duration-200 ${
-                  sel ? "bg-navy text-white shadow-[0_8px_20px_-10px_rgba(10,19,48,0.7)]" : "text-ink-muted hover:text-ink hover:bg-blue/5"
+                  sel ? "bg-navy text-white shadow-[0_8px_20px_-10px_rgba(10,19,48,0.7)]" : "text-ink-muted hover:text-ink hover:bg-ink/5"
                 }`}
               >
                 <span className="lg:hidden">{p.corta}</span>

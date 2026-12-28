@@ -6,19 +6,26 @@
      leyera — de ahí venía el aire de plantilla. Con la base casi blanca el
      texto puede ir sobre la página y las tarjetas se reservan para lo que de
      verdad es una tarjeta. */
-  --void: #eff3fb;
-  --panel: #e6edfa;
-  --panel-2: #dae4f6;
-  --line: rgba(18, 40, 105, 0.14);
-  --line-strong: rgba(18, 40, 105, 0.24);
+  /* Rediseño del 28 de diciembre de 2026 ("más premium", pedido de Samuel):
+     la base pasó del blanco azulado a un marfil cálido, el azul bajó de
+     eléctrico a zafiro y las bandas oscuras pasaron de azul marino a casi
+     negro. El azul brillante sobre blanco azulado era lo que más gritaba
+     "plantilla de SaaS"; el par negro + dorado ya era la firma de la marca. */
+  --void: #f6f4ef;
+  --panel: #eeeae1;
+  --panel-2: #e5e0d4;
+  --line: rgba(28, 24, 14, 0.12);
+  --line-strong: rgba(28, 24, 14, 0.22);
 
-  --blue: #3d6bff;
-  --blue-bright: #1d4fd8;
+  --blue: #3355d6;
+  --blue-bright: #2343b8;
   --blue-deep: #0f1e52;
 
-  /* Azul profundo de las bandas oscuras y de la tarjeta destacada. */
-  --navy: #0a1330;
-  --navy-2: #131f47;
+  /* Bandas oscuras y tarjeta destacada: casi negro con un punto de azul. */
+  --navy: #0b0e17;
+  --navy-2: #161b29;
+  /* Fondo de la apertura (inicio + canales). */
+  --night: #07090f;
 
   /* Dorado: el segundo color de la marca, no un adorno. Marca el precio en
      promoción, los chulos del plan destacado y el subrayado del titular.
@@ -29,14 +36,14 @@
   --gold-deep: #a16207;
   --gold-bg: #fef6e0;
 
-  --ink: #0b1020;
-  --ink-muted: #545e78;
+  --ink: #0d0f16;
+  --ink-muted: #545967;
   /* Se oscureció el 10 de septiembre de 2026: el valor anterior (#8b93a8)
      daba 3.07:1 sobre blanco, por debajo del 4.5:1 que pide la WCAG para
      texto normal, y con él van etiquetas de verdad — "Pago único",
      "Mensualidad", la nota del mantenimiento. Ahora da 5.09:1 sobre blanco
      y 4.57:1 sobre el fondo de la página. */
-  --ink-faint: #656e86;
+  --ink-faint: #62677a;
 
   --accent-green: #16a34a;
   --accent-green-bg: #dcfce7;
@@ -64,6 +71,7 @@
   --color-blue-deep: var(--blue-deep);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
+  --color-night: var(--night);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-deep: var(--gold-deep);
@@ -133,9 +141,8 @@ body {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 1100px 620px at 12% -8%, rgba(61, 107, 255, 0.16), transparent 62%),
-    radial-gradient(ellipse 820px 560px at 96% 4%, rgba(29, 79, 216, 0.11), transparent 58%),
-    radial-gradient(ellipse 700px 460px at 50% 108%, rgba(240, 180, 41, 0.09), transparent 60%);
+    radial-gradient(ellipse 1100px 620px at 12% 40%, rgba(240, 180, 41, 0.06), transparent 62%),
+    radial-gradient(ellipse 700px 460px at 50% 108%, rgba(240, 180, 41, 0.08), transparent 60%);
 }
 
 /* Retícula. El `mask-image` la desvanece hacia abajo para que no compita con
@@ -145,8 +152,8 @@ body {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(15, 32, 88, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 32, 88, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(28, 24, 14, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 24, 14, 0.035) 1px, transparent 1px);
   background-size: 62px 62px;
   -webkit-mask-image: radial-gradient(ellipse 130% 78% at 50% 0%, #000 28%, transparent 78%);
   mask-image: radial-gradient(ellipse 130% 78% at 50% 0%, #000 28%, transparent 78%);
@@ -177,7 +184,7 @@ body {
   margin-left: calc(min(760px, 92vw) / -2);
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 180, 41, 0.13), transparent 66%);
+  background: radial-gradient(circle, rgba(240, 180, 41, 0.08), transparent 66%);
   animation: drift 44s ease-in-out infinite;
 }
 
@@ -217,14 +224,14 @@ h3,
   gap: 0.55rem;
   padding: 0.42rem 0.95rem 0.42rem 0.6rem;
   border-radius: 999px;
-  background: rgba(29, 79, 216, 0.07);
-  border: 1px solid rgba(29, 79, 216, 0.16);
+  background: rgba(28, 24, 14, 0.04);
+  border: 1px solid rgba(28, 24, 14, 0.12);
   font-size: 11.5px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--blue-bright);
+  color: var(--ink);
 }
 .eyebrow::before {
   content: "";
@@ -232,8 +239,8 @@ h3,
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue), var(--blue-bright));
-  box-shadow: 0 0 0 3px rgba(61, 107, 255, 0.16);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.2);
 }
 /* En celular la más larga ("Agencia digital · Pereira y Dosquebradas") se
    partía en dos líneas y la píldora quedaba deforme. Menos tracking la deja
@@ -273,13 +280,17 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
-  padding: 12px 22px;
+  border-radius: 12px;
+  padding: 13px 22px;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-bright) 100%);
-  box-shadow: 0 10px 24px -12px rgba(29, 79, 216, 0.85);
+  /* Negro y no azul desde el 28 dic 2026: el botón azul con brillo era la
+     otra firma de plantilla. El dorado queda para las bandas oscuras. */
+  background: var(--ink);
+  box-shadow:
+    0 12px 26px -14px rgba(13, 15, 22, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
     transform 0.25s ease-out,
     box-shadow 0.25s ease-out,
@@ -287,8 +298,10 @@ h3,
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 16px 32px -12px rgba(29, 79, 216, 0.7);
+  background: #1d2130;
+  box-shadow:
+    0 18px 32px -14px rgba(13, 15, 22, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .btn-ghost {
@@ -296,13 +309,13 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
-  padding: 12px 22px;
+  border-radius: 12px;
+  padding: 13px 22px;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.55);
   transition:
     transform 0.25s ease-out,
     border-color 0.25s ease-out,
@@ -310,8 +323,19 @@ h3,
 }
 .btn-ghost:hover {
   transform: translateY(-2px);
-  border-color: var(--blue);
+  border-color: var(--ink);
   background: #fff;
+}
+
+/* Botón secundario sobre la apertura oscura. */
+.btn-ghost--dark {
+  color: #f4f1ea;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+.btn-ghost--dark:hover {
+  border-color: rgba(240, 180, 41, 0.6);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .btn-gold {
@@ -319,8 +343,8 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 999px;
-  padding: 12px 22px;
+  border-radius: 12px;
+  padding: 13px 22px;
   font-size: 14px;
   font-weight: 700;
   color: #1b1300;
@@ -393,7 +417,7 @@ h3,
   pointer-events: none;
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(110, 147, 255, 0.16),
+    rgba(240, 180, 41, 0.12),
     transparent 70%
   );
   opacity: 0;
@@ -641,4 +665,85 @@ section[id] {
 }
 .legal-prose .callout p:last-child {
   margin-bottom: 0;
+}
+
+/* ---- apertura oscura (inicio + canales) -------------------------------- */
+/* Rediseño del 28 de diciembre de 2026. El inicio y los tres canales van
+   sobre casi negro con un resplandor dorado arriba: es lo que más mueve la
+   percepción de "premium" y une la apertura con la banda de Quality, que ya
+   era oscura. Igual que .field, el fondo va en flujo normal y el contenido
+   por delante, sin z-index negativo (ver app/page.tsx). */
+.noche {
+  position: relative;
+  background: var(--night);
+  color: #f4f1ea;
+  isolation: isolate;
+}
+.noche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 520px at 78% -6%, rgba(240, 180, 41, 0.16), transparent 62%),
+    radial-gradient(ellipse 760px 480px at 0% 30%, rgba(51, 85, 214, 0.14), transparent 60%);
+}
+.noche::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 62px 62px;
+  -webkit-mask-image: radial-gradient(ellipse 120% 60% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 120% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+.noche > * {
+  position: relative;
+  z-index: 1;
+}
+.marker-oro {
+  color: var(--gold-soft);
+}
+.eyebrow--noche {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e9e4d8;
+}
+
+/* Etiqueta "Próximamente" de los canales que aún no funcionan. */
+.pronto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 180, 41, 0.35);
+  background: rgba(240, 180, 41, 0.08);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.listo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  background: rgba(37, 211, 102, 0.08);
+  color: #7ee2a5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .canal-pantalla {
+    transition: none;
+  }
 }
