@@ -17,7 +17,7 @@ const NAV_LINKS = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-night/80 backdrop-blur-md border-b border-white/8">
+    <header className="sticky top-0 z-40 bg-night/92 backdrop-blur-md border-b border-white/8">
       {/* Oscuro siempre (28 dic 2026): arranca sobre la apertura negra y sigue
           igual sobre las secciones claras, como una barra de vidrio ahumado. */}
       <nav className="flex items-center justify-between px-7 py-[18px] max-w-[1180px] mx-auto">

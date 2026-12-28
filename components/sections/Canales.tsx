@@ -34,14 +34,15 @@ export function Canales() {
     () => {
       // Esto no es animación: decide qué pantalla se ve. Corre también con
       // movimiento reducido (el cambio de pantalla ahí es instantáneo).
-      gsap.utils.toArray<HTMLElement>(".canal-bloque").forEach((bloque, i) => {
+      // El disparador es el texto y no el bloque entero: el bloque mide 70vh
+      // con el texto centrado, y con el bloque la pantalla cambiaba cuando el
+      // texto del canal anterior todavía estaba en el centro.
+      gsap.utils.toArray<HTMLElement>(".canal-texto").forEach((texto, i) => {
         ScrollTrigger.create({
-          trigger: bloque,
-          start: "top 55%",
-          end: "bottom 55%",
-          onToggle: (st) => {
-            if (st.isActive) setActivo(i);
-          },
+          trigger: texto,
+          start: "top 62%",
+          onEnter: () => setActivo(i),
+          onLeaveBack: () => setActivo(Math.max(0, i - 1)),
         });
       });
 
@@ -68,7 +69,7 @@ export function Canales() {
   );
 
   return (
-    <section id="canales" ref={scope} className="relative pt-[56px] pb-[80px] md:pt-[88px] md:pb-[120px]">
+    <section id="canales" ref={scope} className="relative pt-[48px] pb-[72px] md:pt-[64px] md:pb-[96px]">
       <div className="max-w-[1180px] mx-auto px-7">
         <div className="canal-intro max-w-[720px] mb-12 lg:mb-4">
           <div className="eyebrow eyebrow--noche mb-5">Los 3 canales</div>
@@ -122,7 +123,7 @@ export function Canales() {
             {CANALES.map((canal, i) => {
               const Pantalla = PANTALLAS[i];
               return (
-                <article key={canal.id} className="canal-bloque lg:min-h-[78vh] flex flex-col justify-center">
+                <article key={canal.id} className="canal-bloque lg:min-h-[70vh] flex flex-col justify-center">
                   {/* En celular, la pantalla va encima de su texto. */}
                   <div className="lg:hidden mb-9 flex justify-center">
                     <div className="relative">

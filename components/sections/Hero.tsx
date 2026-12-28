@@ -55,7 +55,7 @@ export function Hero() {
               vende primero ahora. Solo la página funciona hoy; el párrafo lo
               dice ("pronto"), y la sección de canales marca los otros dos
               como "Próximamente". Si un canal cambia, se revisa esto. */}
-          <h1 className="text-[clamp(38px,6.4vw,76px)] leading-[1.0] font-bold text-white max-w-[16ch] mb-7 tracking-[-0.035em]">
+          <h1 className="text-[clamp(38px,6.4vw,76px)] leading-[1.0] font-bold text-white max-w-[13em] mb-7 tracking-[-0.035em]">
             {/* `text-balance` reparte las palabras parejo entre las líneas. */}
             <span className="hero-line block text-balance">Tus clientes reservan</span>
             <span className="hero-line block text-balance">
